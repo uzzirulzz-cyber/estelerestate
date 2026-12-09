@@ -1,0 +1,13 @@
+{
+  "name": "Atelier Estates — Private Brokerage",
+  "short_name": "Atelier",
+  "description": "Private brokerage for the world's most distinguished residences.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d141f",
+  "theme_color": "#0d141f",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

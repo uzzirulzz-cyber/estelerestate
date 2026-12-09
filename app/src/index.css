@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Rubik:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0d141f;
+  --navy: #162638;
+  --navy-2: #1d3049;
+  --navy-3: #24394f;
+  --gold: #af915f;
+  --gold-bright: #d4b57e;
+  --cream: #fce1b6;
+  --paper: #f5f3ee;
+  --line: rgba(175, 145, 95, 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-[var(--ink)] text-white antialiased;
+    font-family: 'Rubik', sans-serif;
+  }
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--ink);
+  }
+}
+
+@layer utilities {
+  .text-gold { color: var(--gold); }
+  .text-gold-bright { color: var(--gold-bright); }
+  .text-cream { color: var(--cream); }
+  .bg-navy { background-color: var(--navy); }
+  .bg-navy-2 { background-color: var(--navy-2); }
+  .bg-ink { background-color: var(--ink); }
+  .border-line { border-color: var(--line); }
+  .tracking-luxe { letter-spacing: 0.28em; }
+  .tracking-label { letter-spacing: 0.18em; }
+
+  .kenburns {
+    animation: kenburns 22s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.12) translate(-1.5%, -2%); }
+  }
+
+  .animate-rotate-slow {
+    animation: rotate360 14s linear infinite;
+  }
+  @keyframes rotate360 {
+    to { transform: rotate(360deg); }
+  }
+
+  .ticker-track {
+    animation: ticker 46s linear infinite;
+  }
+  .ticker-track:hover {
+    animation-play-state: paused;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .pulse-dot {
+    animation: pulsedot 1.5s ease-in-out infinite;
+  }
+  @keyframes pulsedot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.7); }
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+}
+
+/* thin luxury scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-bright); }
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns, .animate-rotate-slow, .ticker-track, .pulse-dot { animation: none; }
+}
